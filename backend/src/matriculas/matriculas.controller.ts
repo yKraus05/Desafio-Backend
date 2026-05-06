@@ -2,14 +2,15 @@ import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/commo
 import { MatriculasService } from './matriculas.service';
 import { CreateMatriculaDto } from './dto/create-matricula.dto';
 import { UpdateMatriculaDto } from './dto/update-matricula.dto';
+import { Matricula } from './entities/matricula.entity';
 
 @Controller('matriculas')
 export class MatriculasController {
   constructor(private readonly matriculasService: MatriculasService) {}
 
   @Post()
-  create(@Body() createMatriculaDto: CreateMatriculaDto) {
-    return this.matriculasService.create(createMatriculaDto);
+  create(@Body() dados:{codigo_matricula:string;nome_completo:string;situacao:string;acompanhamento:string}) {
+    return this.matriculasService.create(dados.codigo_matricula,dados.nome_completo,dados.situacao,dados.acompanhamento);
   }
 
   @Get()
@@ -23,8 +24,8 @@ export class MatriculasController {
   }
 
   @Patch(':id')
-  update(@Param('id') id: string, @Body() updateMatriculaDto: UpdateMatriculaDto) {
-    return this.matriculasService.update(+id, updateMatriculaDto);
+  update(@Param('id') id: string, @Body() dados:Partial<Matricula>) {
+    return this.matriculasService.update(+id, dados);
   }
 
   @Delete(':id')
