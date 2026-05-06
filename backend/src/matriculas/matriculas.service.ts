@@ -8,7 +8,6 @@ export class MatriculasService {
   private matricula:Matricula[]=[];
   create(codigo_matricula:string,nome_completo:string,situacao:string,acompanhamento:string) {
     const novaMatricula = new Matricula(situacao);
-    novaMatricula.id=this.matricula.length+1;
     novaMatricula.codigo_matricula=codigo_matricula;
     novaMatricula.nome_completo=nome_completo;
     novaMatricula.acompanhamento=acompanhamento;
@@ -20,26 +19,26 @@ export class MatriculasService {
     return this.matricula;
   }
 
-  findOne(id: number) {
-    return `This action returns a #${id} matricula`;
+  findOne(codigo_matricula:string) {
+    return `This action returns a #${codigo_matricula} matricula`;
   }
 
-  update(id: number, dados:Partial<Matricula>) {
-    const index = this.matricula.findIndex(matricula => matricula.id===id);
+  update(codigo_matricula:string, dados:Partial<Matricula>) {
+    const index = this.matricula.findIndex(matricula => matricula.codigo_matricula===codigo_matricula);
     if(index >=0){
       this.matricula[index]={...this.matricula[index],...dados};
-      return `A Matricula #${id} Foi atualizada`;
+      return `A Matricula #${codigo_matricula} Foi atualizada`;
     }
-      return `A Matricula #${id} não foi atualizada`;
+      return `A Matricula #${codigo_matricula} não foi atualizada`;
   }
 
-  remove(id: number) {
-    const index = this.matricula.findIndex(matricula => matricula.id===id);
+  remove(codigo_matricula:string) {
+    const index = this.matricula.findIndex(matricula => matricula.codigo_matricula===codigo_matricula);
     if(index >=0){
       this.matricula.splice(index,1);
-      return `A matricula #${id} foi removida com sucesso `;
+      return `A matricula #${codigo_matricula} foi removida com sucesso `;
     }
-    return `A matricula #${id} não foi encontrada`;
+    return `A matricula #${codigo_matricula} não foi encontrada`;
   }
 }
 

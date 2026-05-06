@@ -1,5 +1,4 @@
 export class Matricula {
-    id:number;
     codigo_matricula:string;
     nome_completo:string;
     situacao:string;

@@ -1,7 +1,5 @@
 import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
 import { MatriculasService } from './matriculas.service';
-import { CreateMatriculaDto } from './dto/create-matricula.dto';
-import { UpdateMatriculaDto } from './dto/update-matricula.dto';
 import { Matricula } from './entities/matricula.entity';
 
 @Controller('matriculas')
@@ -18,18 +16,18 @@ export class MatriculasController {
     return this.matriculasService.findAll();
   }
 
-  @Get(':id')
-  findOne(@Param('id') id: string) {
-    return this.matriculasService.findOne(+id);
+  @Get(':codigo_matricula')
+  findOne(@Param('codigo_matricula') codigo_matricula:string) {
+    return this.matriculasService.findOne(codigo_matricula);
   }
 
-  @Patch(':id')
-  update(@Param('id') id: string, @Body() dados:Partial<Matricula>) {
-    return this.matriculasService.update(+id, dados);
+  @Patch(':codigo_matricula')
+  update(@Param('codigo_matricula') codigo_matricula: string, @Body() dados:Partial<Matricula>) {
+    return this.matriculasService.update(codigo_matricula, dados);
   }
 
-  @Delete(':id')
-  remove(@Param('id') id: string) {
-    return this.matriculasService.remove(+id);
+  @Delete(':codigo_matricula')
+  remove(@Param('codigo_matricula') codigo_matricula: string) {
+    return this.matriculasService.remove(codigo_matricula);
   }
 }
