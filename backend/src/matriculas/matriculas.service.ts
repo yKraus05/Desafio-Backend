@@ -20,7 +20,7 @@ export class MatriculasService {
   }
 
   findOne(codigo_matricula:string) {
-    return `This action returns a #${codigo_matricula} matricula`;
+    return this.matricula.find(matricula=> matricula.codigo_matricula === codigo_matricula)
   }
 
   update(codigo_matricula:string, dados:Partial<Matricula>) {
